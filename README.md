@@ -1,55 +1,74 @@
-# Project Title
+# PorchLoaf
 
-[![GitHub license](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE) [![PRs Welcome](https://img.shields.io/badge/PRs-Welcome-brightgreen.svg)](./CONTRIBUTING.md)
+PorchLoaf is a multi-tenant marketplace and workspace for home bakeries. Bakers publish scheduled, capacity-limited preorder drops, plan production from confirmed orders, and manage pickup fulfillment. The initial regulatory tools cover a narrow Texas cottage-food workflow.
 
-One-line description of what this project does and who it's for.
+![PorchLoaf marketplace showing upcoming bakery drops](docs/screenshots/overview.png)
+
+## Showcase
+
+The local demo uses fictional bakeries and simulated payments.
+
+| Marketplace search                                                                            | Bakery storefront                                                                         |
+| --------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- |
+| [![Filtered marketplace](docs/screenshots/marketplace.png)](docs/screenshots/marketplace.png) | [![Preorder and waitlist form](docs/screenshots/bakery.png)](docs/screenshots/bakery.png) |
+
+The marketplace supports product filtering, and storefronts show ingredients, allergens, pickup windows and preorder controls.
 
 ## Features
 
-- Feature one
-- Feature two
-- Feature three
+- Marketplace discovery, bakery profiles, customer accounts and saved bakeries
+- Product recipes, allergen declarations, batch scaling and printable labels
+- Scheduled drops, pickup windows, capacity reservations and waitlists
+- Baker and staff workspaces, order management and reporting
+- Stripe Connect checkout, notifications and administrative rule management
 
-## Getting Started
+## Local development
 
-### Prerequisites
+Install Docker with Compose, then run from the repository root.
 
-List anything the user needs to have installed before they can use this project.
-
-### Installation
-
-```bash
-# Clone the repository
-git clone https://github.com/username/repo-name.git
-cd repo-name
-
-# Install dependencies
-# add your install command here
+```sh
+docker compose up --build
 ```
 
-### Usage
+Open [PorchLoaf](http://localhost:3000). The local mail inbox is available at [Mailpit](http://localhost:8025).
 
-```bash
-# Add your run command here
+The local environment contains fictional bakeries and public demonstration accounts. Use the password `porchloaf-demo` with one of these addresses.
+
+| Workspace     | Email                     |
+| ------------- | ------------------------- |
+| Baker         | `baker@porchloaf.test`    |
+| Staff         | `staff@porchloaf.test`    |
+| Customer      | `customer@porchloaf.test` |
+| Administrator | `admin@porchloaf.test`    |
+
+Demo payments do not move money. Keep demo environments private and use a separate database for live deployments.
+
+For native development, install the web dependencies with `pnpm install --frozen-lockfile`. Start the Go API from `services/api` with `DATABASE_URL` and `DEMO_MODE=true` set, then run `pnpm --dir apps/web dev` from the root. Set `API_URL` if the API is not on port 8080.
+
+## Verification
+
+```sh
+pnpm --dir apps/web test
+pnpm --dir apps/web build
+cd services/api
+go test ./...
 ```
 
-## Contributing
+Set `TEST_DATABASE_URL` to a disposable PostgreSQL database for integration and concurrency tests. See [testing](docs/testing.md) for browser and Testcontainers checks.
 
-We'd love to accept your patches and contributions to this project. There are just a few guidelines you need to follow.
+## Architecture
 
-### [Code of Conduct](./CODE_OF_CONDUCT.md)
+A Next.js web application calls a Go REST API backed by PostgreSQL. Background jobs handle waitlist offers, notifications and refunds. See the [architecture guide](docs/architecture.md) for details.
 
-This project follows the [Contributor Covenant](https://www.contributor-covenant.org/) as its Code of Conduct, and we expect all project participants to adhere to it. Kindly read the [full guide](./CODE_OF_CONDUCT.md) to understand what actions will not be tolerated.
+## Operations
 
-### [Contributing Guide](./CONTRIBUTING.md)
+See [deployment](docs/deployment.md), [architecture](docs/architecture.md), [stack alignment](docs/stack.md), and [Texas rule sources](docs/texas-rule-sources.md).
 
-Read our [contributing guide](./CONTRIBUTING.md) to learn about our development process, how to propose bug fixes and improvements, and how to build and test your changes to the project.
+Live payments, storage and email require configured services and independent verification. Regulatory assessments and labels require qualified review before use in food sales.
 
-### Issues
+## Community
 
-Feel free to submit issues and enhancement requests. Use the template provided when creating an issue to ensure your request is clear and actionable.
-
-See the open issues for a complete list of proposed features (and known issues).
+See [contributing](CONTRIBUTING.md), the [code of conduct](CODE_OF_CONDUCT.md), and the [security policy](SECURITY.md). PorchLoaf is distributed under the [MIT license](LICENSE).
 
 ## License & Custom Work
 
@@ -61,4 +80,4 @@ See the open issues for a complete list of proposed features (and known issues).
 
 **Author:** Rana Jahanzaib
 
-**Need this built for your stack?** Email me what you're working on: work@withrana.com
+**Need this built for your stack?** Email me what you’re working on: work@withrana.com
