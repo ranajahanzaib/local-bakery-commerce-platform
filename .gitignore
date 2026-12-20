@@ -69,7 +69,6 @@ yarn-error.log*
 .pub-cache
 .packages
 
-# Comment following line if you'd like to commit and push google-services.json to GitHub
 *google-services.json
 
 # Python
@@ -85,3 +84,20 @@ __pycache__/
 htmlcov/
 
 PLAN.md
+
+# Playwright artifacts
+**/test-results/
+**/playwright-report/
+
+# Local credentials and private configuration
+.env*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+credentials.json
+service-account*.json
+
+# Generated Next.js declarations
+**/next-env.d.ts

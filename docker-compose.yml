@@ -1,0 +1,42 @@
+services:
+  mail:
+    image: axllent/mailpit:latest
+    ports:
+      - "8025:8025"
+  db:
+    image: postgres:18-alpine
+    environment:
+      POSTGRES_USER: porch
+      POSTGRES_PASSWORD: porch
+      POSTGRES_DB: porchloaf
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U porch -d porchloaf"]
+      interval: 3s
+      retries: 20
+    volumes:
+      - pgdata:/var/lib/postgresql
+  api:
+    build: ./services/api
+    environment:
+      DATABASE_URL: postgres://porch:porch@db:5432/porchloaf?sslmode=disable
+      DEMO_MODE: "true"
+      SMTP_ADDR: mail:1025
+      PUBLIC_URL: http://localhost:3000
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "8080:8080"
+  web:
+    build:
+      context: .
+      dockerfile: apps/web/Dockerfile
+      target: development
+    environment:
+      API_URL: http://api:8080
+    ports:
+      - "3000:3000"
+    depends_on:
+      - api
+volumes:
+  pgdata:

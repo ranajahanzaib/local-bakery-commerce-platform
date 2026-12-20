@@ -1,0 +1,16 @@
+.git
+**/node_modules
+**/.next
+**/.pnpm-store
+**/test-results
+**/playwright-report
+**/.env*
+!**/.env.example
+**/*.pem
+**/*.key
+**/*.p12
+**/*.pfx
+**/credentials.json
+**/service-account*.json
+PLAN.md
+AGENTS.md

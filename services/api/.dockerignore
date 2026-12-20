@@ -1,0 +1,11 @@
+.git
+.env*
+**/.env*
+*.pem
+**/*.pem
+*.key
+**/*.key
+**/*.p12
+**/*.pfx
+**/credentials.json
+**/service-account*.json

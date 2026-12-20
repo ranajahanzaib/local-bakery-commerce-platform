@@ -1,0 +1,32 @@
+name: PorchLoaf checks
+on: [push, pull_request]
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:18-alpine
+        env:
+          POSTGRES_USER: porch
+          POSTGRES_PASSWORD: porch
+          POSTGRES_DB: porchloaf
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U porch"
+          --health-interval 5s --health-timeout 5s --health-retries 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: corepack enable && corepack prepare pnpm@10.6.3 --activate
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm --dir apps/web test
+      - run: pnpm --dir apps/web build
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: services/api/go.mod
+      - run: go test ./...
+        working-directory: services/api
+        env:
+          TEST_DATABASE_URL: postgres://porch:porch@localhost:5432/porchloaf?sslmode=disable
