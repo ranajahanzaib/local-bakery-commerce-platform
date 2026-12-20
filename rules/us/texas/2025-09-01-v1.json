@@ -1,0 +1,43 @@
+{
+  "version": "tx-2025-09-01-v1",
+  "jurisdiction": "US-TX",
+  "effectiveFrom": "2025-09-01",
+  "lastVerified": "2026-12-19",
+  "rules": [
+    {
+      "id": "TX-TRAINING",
+      "citation": "Texas HSC 437.0195(a)",
+      "source": "https://statutes.capitol.texas.gov/DocViewer.aspx?DocKey=HS%2FHS.437",
+      "condition": "training",
+      "severity": "action_required"
+    },
+    {
+      "id": "TX-SCOPE",
+      "citation": "Texas HSC 437.001(2-b)",
+      "source": "https://www.dshs.texas.gov/retail-food-establishments/permits-retail-food-establishments/texas-cottage-food-production",
+      "condition": "non_tcs_bakery",
+      "severity": "review_required"
+    },
+    {
+      "id": "TX-ONLINE",
+      "citation": "Texas HSC 437.0194",
+      "source": "https://www.dshs.texas.gov/retail-food-establishments/permits-retail-food-establishments/texas-cottage-food-production",
+      "condition": "disclosures",
+      "severity": "action_required"
+    },
+    {
+      "id": "TX-ALLERGEN",
+      "citation": "Texas HSC 437.0193",
+      "source": "https://www.dshs.texas.gov/retail-food-establishments/permits-retail-food-establishments/texas-cottage-food-production",
+      "condition": "allergens_reviewed",
+      "severity": "action_required"
+    },
+    {
+      "id": "TX-EXCLUSIONS",
+      "citation": "Texas HSC 437.001(2-b)(A)",
+      "source": "https://tcss.legis.texas.gov/docs/HS/htm/HS.437.htm",
+      "condition": "excluded_foods_absent",
+      "severity": "review_required"
+    }
+  ]
+}

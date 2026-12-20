@@ -1,0 +1,1 @@
+ALTER TABLE bakeries ADD COLUMN IF NOT EXISTS public_zip text NOT NULL DEFAULT '';
